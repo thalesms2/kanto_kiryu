@@ -1,0 +1,16 @@
+{
+  "name": "kanto_kiryu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Coleção pessoal de skills de IA (Claude Code), instaladas em ~/.claude/skills",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "install:skill": "node scripts/skills.mjs install",
+    "uninstall:skill": "node scripts/skills.mjs uninstall",
+    "list:skills": "node scripts/skills.mjs list",
+    "check:skills": "node scripts/skills.mjs check"
+  }
+}
