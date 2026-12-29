@@ -7,7 +7,7 @@ description: Contexto do desktop Arch Linux + Hyprland (config em Lua) do usuár
 
 ## Regras antes de qualquer coisa
 
-1. **Nunca alterar uma config existente sem aprovação explícita** — arquivo a arquivo, com backup `.bak` e diff mostrado antes. Vale para `~/.config/*`, o repo do Neovim, `~/gh/rust_daemon`, arquivos de sistema.
+1. **Nunca alterar uma config existente sem aprovação explícita** — arquivo a arquivo, com backup `.bak` e diff mostrado antes. Vale para `~/.config/*`, o repo do Neovim, `~/gh/hokkaido_kushiro`, arquivos de sistema.
 2. **Nada é instalado sem aprovação.** Mudanças com sudo também, uma a uma.
 3. "Colocar no planejamento" = só editar o plano (`~/gh/hokkaido_sapporo/PLANO.md`), não executar.
 4. Toda modificação aplicada no sistema entra no **Registro de modificações** abaixo (no repo `~/gh/kanto_kiryu/skills/arch/SKILL.md`, depois `npm run install:skill`).
@@ -23,7 +23,7 @@ description: Contexto do desktop Arch Linux + Hyprland (config em Lua) do usuár
 | Rede | **NetworkManager** (desde 13/11/2026), cabo `enp5s0` DHCP ("Conexão cabeada 1"), DNS pelo `systemd-resolved`; `tailscale0` não gerenciado pelo NM |
 | Bluetooth | sem adaptador |
 | Brilho (DDC/CI) | `ddcutil` + `i2c-dev`: HDMI-A-1 = `/dev/i2c-2` (LG), DP-1 = `/dev/i2c-3` (AOC 27G2G8), HDMI-A-2 = `/dev/i2c-4` (AOC 24B1W1G5) funcionam; **DP-2 (AOC 2460G4, 2018) não responde a DDC**. Usar `ddcutil --bus N` (mais rápido que detectar) |
-| Shell | zsh; terminal **Ghostty** (FiraCode Nerd Font); tmux; Neovim |
+| Shell | zsh; terminal **Ghostty** (JetBrainsMono Nerd Font, tamanho 11); tmux; Neovim |
 | Idioma | pt-BR; entrada fcitx5 |
 
 ## Hyprland (Lua)
@@ -66,7 +66,7 @@ Reservados pelo plano: `SUPER+C/X`, `SUPER+CTRL+V` (clipboard), `SUPER+CTRL+R` /
 | Barra, painéis, notificações, lock, polkit, OSD, clipboard, toggles, lembretes | **shell hokkaido_sapporo** (Quickshell 0.3.2) — em construção |
 | Launcher de apps | **walker** (+ elephant) — fica de vez |
 | Scratchpads / zoom | **pyprland** (AUR) — scratchpad `volume` = `pavucontrol` |
-| Wallpaper | modo `engine`: `linux-wallpaperengine` via **`wallpaperengine-daemon`** (`~/gh/rust_daemon`, Rust; hoje com o ID fixo no código, 57 itens no workshop em `~/.local/share/Steam/steamapps/workshop/content/431960/`); modo `shell`: plugin do shell |
+| Wallpaper | modo `engine`: `linux-wallpaperengine` via **`wallpaperengine-daemon`** (`~/gh/hokkaido_kushiro`, Rust; hoje com o ID fixo no código, 57 itens no workshop em `~/.local/share/Steam/steamapps/workshop/content/431960/`); modo `shell`: plugin do shell |
 | Temas do Neovim | **Themify** (`lmantw/themify.nvim`) no repo `thalesms2/nvim.dotfiles` (`~/.config/nvim`, `lua/sato/plugins/theminify.lua`); `clipboard=unnamedplus`, yanky |
 | tmux | plugin catppuccin (plano: sai, segue o tema) |
 | Arquivos | Dolphin (GUI), superfile `spf` (TUI) |
@@ -127,7 +127,7 @@ Formato: data · arquivo/pacote/serviço · o que mudou · como reverter.
 | 2026-11-13 | `~/.config/qt6ct/qt6ct.conf` (nosso) | `icon_theme=breeze-dark` (ícones nos apps Qt e no shell) | tirar a linha |
 | 2026-11-13 | `~/.config/hokkaido_sapporo/wallpaper.toml` (novo) | modo do wallpaper (`engine`); lido por `hsapporo wallpaper` e pelo daemon novo | apagar |
 | 2026-11-13 | link `~/.config/systemd/user/hokkaido_sapporo-clipboard.service` | watcher do histórico do clipboard (não habilitado) | `tools/install.sh --uninstall` |
-| 2026-11-13 | `~/gh/rust_daemon` + `~/.local/bin/wallpaperengine-daemon` | daemon 0.2.0: config `~/.config/hokkaido_sapporo/wallpaper.toml` (recarrega sozinho), `list/set/current`, `mode = "shell"` para tudo; crates serde/serde_json/toml (sem commit) | `cp ~/.local/bin/wallpaperengine-daemon.bak-hsapporo-20261113 ~/.local/bin/wallpaperengine-daemon` e reiniciar; código: `git -C ~/gh/rust_daemon` (ainda sem commits — guardar o diff) |
+| 2026-11-13 | `~/gh/hokkaido_kushiro` + `~/.local/bin/wallpaperengine-daemon` | daemon 0.2.0: config `~/.config/hokkaido_sapporo/wallpaper.toml` (recarrega sozinho), `list/set/current`, `mode = "shell"` para tudo; crates serde/serde_json/toml (sem commit) | `cp ~/.local/bin/wallpaperengine-daemon.bak-hsapporo-20261113 ~/.local/bin/wallpaperengine-daemon` e reiniciar; código: `git -C ~/gh/hokkaido_kushiro` (ainda sem commits — guardar o diff) |
 | 2026-11-13 | pacotes | `tesseract`, `tesseract-data-por`, `tesseract-data-eng`, `hyprpicker`, `voxtype-cuda` (instalados pelo usuário) | `yay -Rns <pacote>` |
 | 2026-11-13 | `~/.config/voxtype/config.toml` (novo) | cópia do `/etc/voxtype/config.toml` com `large-v3-turbo` e `language = "auto"`; modelo baixado pelo `voxtype setup` | apagar o arquivo (e o modelo em `~/.local/share/voxtype/models/`) |
 | 2026-11-13 | `~/.config/hypr/hyprland.lua` | fase 6: `require("conf.clipboard")` e `require("conf.shell")` depois de `conf.binds` | `cp hyprland.lua.bak-hsapporo-fase6 hyprland.lua` |
@@ -139,3 +139,9 @@ Formato: data · arquivo/pacote/serviço · o que mudou · como reverter.
 | 2026-11-13 | instalação | links trocados por **cópias reais** (pedido do usuário): `~/.local/share/hokkaido_sapporo/` (código), `~/.local/bin/hsapporo` (script de 2 linhas), `~/.config/quickshell/hokkaido_sapporo/`, `~/.config/hypr/conf/{clipboard,shell}.lua`, `~/.config/systemd/user/*.service`; serviços `reenable`; ícones do fcitx5 copiados. Registro em `~/.local/state/hokkaido_sapporo/install.list` | `tools/install.sh --uninstall` (tirar os requires do hyprland.lua e desabilitar os serviços antes) |
 | 2026-11-13 | `~/.config/hypr/hyprland.lua` + `conf/keybinds.lua` (novo) | `require("conf.keybinds")` antes de `conf.binds`: registro de atalhos para o seletor `SUPER+?` (`hsapporo keybinds menu`) | `cp hyprland.lua.bak-hsapporo-keybinds hyprland.lua` e apagar `conf/keybinds.lua` |
 | 2026-11-13 | plugin `theme-selector` (projeto `~/gh/hokkaido_otaru`) | seletor visual de temas: `~/.config/quickshell/hokkaido_sapporo/plugins/theme-selector/` + `~/.local/share/applications/hokkaido-otaru.desktop` ("Seletor de temas" no launcher; `hsapporo shell theme-selector open`); sem atalho | `~/gh/hokkaido_otaru/install.sh --uninstall` |
+| 2026-11-13 | `~/gh/hokkaido_kushiro` + `~/.local/bin/wallpaperengine-daemon` | opções do linux-wallpaperengine em `[options]` no wallpaper.toml (fps, volume, mudo, automute, áudio, partículas, mouse, parallax, scaling, clamp, pausa em tela cheia, hwdec); `list --json` traz `features` (lê o scene.json dentro do scene.pkg); `current` mostra os args | `cp ~/.local/bin/wallpaperengine-daemon.bak-hsapporo-20261113-opts ~/.local/bin/wallpaperengine-daemon`, `cp src/main.rs.bak-hsapporo-20261113-opts src/main.rs`, reiniciar o serviço |
+| 2026-11-13 | seletor de wallpaper (`plugins/wallpaper-picker/Main.qml`, `services/Wallpaper.qml`, `lib/wallpaper/wallpaper.py`) | painel "Opções" e ícones de recursos nos cards; `hsapporo wallpaper options` / `option <chave> <valor\|reset>`; plugins do shell **não** recarregam sozinhos — `hsapporo shell restart` | `.bak-hsapporo-20261113-opts` ao lado de cada arquivo |
+| 2026-11-13 | daemon + seletor de wallpaper | propriedades por wallpaper: `[properties."<id>"]` no wallpaper.toml → `--set-property` (só nas instâncias daquele wallpaper); `hsapporo wallpaper properties <id> [--json\|reset]` / `property <id> <chave> <valor\|reset>`; botão direito no card abre o painel (condições do WE avaliadas); IPC `hsapporo shell wallpaper properties <id>`; `dump()` do wallpaper.py não escreve mais cabeçalho vazio de tabela-de-tabelas | mesmos `.bak-hsapporo-20261113-opts` da entrada anterior (feitos antes das duas mudanças) |
+| 2026-11-13 | cursor: `~/.config/hypr/conf/environments.lua`, gsettings, `~/.icons/default/index.theme` (novo) | `XCURSOR_THEME`/`HYPRCURSOR_THEME=Bibata-Modern-Ice` + `HYPRCURSOR_SIZE=24`; `org.gnome.desktop.interface cursor-theme` `'default'` → `'Bibata-Modern-Ice'`; `Inherits=Bibata-Modern-Ice`. Motivo: só o `hyprctl setcursor` definia o tema, então apps com cursor no cliente (Ghostty/GTK4, linux-wallpaperengine) caíam no Adwaita; o Chrome usa `cursor-shape-v1` e já mostrava o Bibata | `cp environments.lua.bak-cursor-20261113 environments.lua`; `gsettings set org.gnome.desktop.interface cursor-theme 'default'`; `rm -r ~/.icons` |
+| 2026-11-13 | `~/gh/rust_daemon` → `~/gh/hokkaido_kushiro` | projeto do daemon renomeado (pasta só; crate/binário/serviço seguem `wallpaperengine-daemon`); referências atualizadas em `hokkaido_sapporo/CLAUDE.md`, este skill, README, nota do Obsidian e comentário do `.service` (backup `~/.config/systemd/user/wallpaperengine-daemon.service.bak-kushiro-20261113`) | `mv ~/gh/hokkaido_kushiro ~/gh/rust_daemon` e `sed -i "s#gh/hokkaido_kushiro#gh/rust_daemon#g"` nos mesmos arquivos |
+| 2026-11-13 | `~/.config/ghostty/config` | fonte `FiraCode Nerd Font` 12 → `JetBrainsMono Nerd Font` 11 | `cp config.bak-font-20261113 config` |
